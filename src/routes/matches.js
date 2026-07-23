@@ -38,13 +38,13 @@ router.get('/', async (req, res) => {
 
 router.post('/', async (req, res) => {
 	const parsed = createMatchSchema.safeParse(req.body)
-	const {
-		data: { startTime, endTime, homeScore, awayScore },
-	} = parsed
 
 	if (!parsed.success) {
 		return res.status(400).json({ errors: parsed.error.errors })
 	}
+	const {
+		data: { startTime, endTime, homeScore, awayScore },
+	} = parsed
 
 	try {
 		const [event] = await db
@@ -63,7 +63,7 @@ router.post('/', async (req, res) => {
 	} catch (error) {
 		res
 			.status(500)
-			.json({ error: 'Failed to create match', details: JSON.stringify(error) })
+			.json({ error: 'Failed to create match', details: parsed.error.errors })
 	}
 })
 
